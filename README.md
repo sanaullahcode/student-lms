@@ -5,7 +5,7 @@
 
 ---
 
-## 👥 Group Members — Group 3
+##  Group Members — Group 3
 
 | # | Name | Role | Contributions |
 |---|------|------|--------------|
@@ -16,7 +16,7 @@
 
 ---
 
-## 🎯 Project Overview
+##  Project Overview
 
 A fully object-oriented **Student Learning Management System** built in Python.  
 Implements all required software construction practices: OOP, version control, unit testing, modular design, error handling, and deployment.
