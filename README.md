@@ -1,190 +1,289 @@
-# 📚 Student Learning Management System (LMS)
+EDULYTICS
 
-> **Software Construction & Development Lab — Final Project (Week 8–16)**
-> Python · OOP · Git/GitHub · PyTest · CLI
+Student Learning Management System
 
----
+Software Quality Engineering Edition
 
-##  Group Members — Group 3
+Engineering Academic Excellence Through Software Quality.
 
-| # | Name | Role | Contributions |
-|---|------|------|--------------|
-| 1 | **Sana Ullah** | Lead Developer | Auth module, User/Student/Teacher classes, GitHub setup, Deployment |
-| 2 | **Hasna Ishtiaq** | Module Developer | Course/Grade modules, CourseManager, GradeManager, Testing |
-| 3 | **Jaweria Shakoor** | Reports & Notifications | ReportGenerator, NotificationManager, test_grade, test_notification |
-| 4 | **Shahid Nawaz** | UI & Attendance | AttendanceManager, CLI menu, CSV export, Presentation |
+⸻
 
----
+PYTHON 3.10+ · OBJECT-ORIENTED DESIGN · SOFTWARE QUALITY ENGINEERING · AUTOMATED TESTING
 
-##  Project Overview
+Overview · Architecture · Features · Quality Assurance · Installation · Team
 
-A fully object-oriented **Student Learning Management System** built in Python.  
-Implements all required software construction practices: OOP, version control, unit testing, modular design, error handling, and deployment.
+⸻
 
-### Key Features
-- ✅ Role-based login — Student & Teacher
-- ✅ Student registration, profile, GPA calculator
-- ✅ Course creation & enrollment management
-- ✅ Grade management (Exam / Assignment / Quiz — Polymorphism)
-- ✅ Attendance tracking with eligibility check (75% rule)
-- ✅ Notification system with inbox & broadcast
-- ✅ Full report card generation
-- ✅ CSV export for grades & attendance
-- ✅ Announcement system for teachers
-- ✅ Password hashing (SHA-256)
-- ✅ Exception handling throughout
-- ✅ 60 passing PyTest unit tests
+01. Overview
 
----
+EDULYTICS is an object-oriented academic management platform engineered to manage student information and academic operations through a modular Python architecture.
 
-## ⚙️ Tech Stack
+The platform integrates student and teacher authentication, course enrollment, attendance management, academic grading, notifications, and reporting into a unified command-line application.
 
-| Tool | Purpose |
-|------|---------|
-| Python 3.10+ | Main language |
-| PyTest | Unit testing (60 tests) |
-| JSON | Data persistence |
-| Git & GitHub | Version control |
-| VS Code | IDE |
-| pip | Dependency management |
+Its Software Quality Engineering edition introduces the Exam Readiness Desk — a dedicated quality-assurance extension that evaluates attendance eligibility and simulates future attendance scenarios without modifying persistent academic records.
 
----
+The project demonstrates the application of software construction principles, modular engineering, validation strategies, automated testing, regression analysis, and maintainable system architecture.
 
-## 📁 Project Structure
+02. Engineering Objectives
 
-```
-student-lms/
-├── src/
-│   ├── models/               # OOP Classes
-│   │   ├── user.py           # Base User (Encapsulation)
-│   │   ├── student.py        # Inherits User (Inheritance)
-│   │   ├── teacher.py        # Inherits User (Inheritance)
-│   │   ├── course.py         # Course (Composition)
-│   │   └── grade.py          # Grade, AssignmentGrade, ExamGrade, QuizGrade (Polymorphism)
-│   ├── modules/              # Business Logic (Modular Design)
-│   │   ├── auth.py           # Registration, login, sessions
-│   │   ├── course_manager.py # Course CRUD & enrollment
-│   │   ├── grade_manager.py  # Grade tracking & GPA
-│   │   ├── attendance.py     # Attendance records & eligibility
-│   │   ├── report.py         # Report cards & CSV export
-│   │   └── notification.py   # Notifications & broadcast (Bonus)
-│   └── ui/
-│       └── menu.py           # Full CLI interface
-├── tests/                    # PyTest — 60 unit tests
-│   ├── test_auth.py          # 13 tests
-│   ├── test_course.py        # 12 tests
-│   ├── test_grade.py         # 16 tests
-│   ├── test_attendance.py    # 11 tests
-│   └── test_notification.py  #  8 tests
-├── data/                     # JSON data files (auto-created)
-├── docs/                     # Reports & screenshots
-├── main.py                   # Entry point
-├── requirements.txt
-├── conftest.py
-├── .gitignore
-└── README.md
-```
+Dimension	Implementation
+Application Design	Object-Oriented Programming
+Architecture	Modular Service-Based Design
+Interface	Python Command-Line Interface
+Data Management	JSON Persistence
+Quality Assurance	PyTest and Unittest
+Version Control	Git and GitHub
+Academic Analytics	Attendance and Grade Reporting
+Eligibility Analysis	75% Attendance Rule
 
----
+03. System Capabilities
 
-## 🚀 Setup & Run
+Academic Management
 
-```bash
-# 1. Clone the repository
+* Role-based authentication for students and teachers.
+* Student registration and profile management.
+* Course creation and enrollment.
+* Examination, assignment, and quiz grade management.
+* GPA calculation.
+* Attendance recording and eligibility assessment.
+* Academic report card generation.
+* Notification inbox and teacher broadcasts.
+* Teacher announcements.
+* CSV export for academic records.
+
+Exam Readiness Desk
+
+An integrated Software Quality Engineering extension for attendance eligibility analysis.
+
+Eligibility Evaluation
+
+The system evaluates student attendance against a configurable academic requirement currently set to 75%.
+
+Read-only Forecasting
+
+The system simulates the impact of the next class on attendance eligibility without modifying the original attendance record.
+
+Boundary Validation
+
+The system verifies the exact eligibility threshold and handles invalid inputs and missing attendance records.
+
+Forecasting Scenario
+
+Parameter	Current	Simulated
+Present	2	3
+Total	3	4
+Percentage	66.67%	75.00%
+Status	At Risk	Eligible
+
+The simulation is non-destructive. Actual attendance records are changed only through an explicit save operation.
+
+04. Architecture
+
+Core Application
+
+The original platform follows a modular object-oriented architecture with separate model, service, and interface responsibilities.
+
+Quality Engineering Extension
+
+The Exam Readiness Desk uses a CLI adaptation of Model–View–ViewModel (MVVM).
+
+             USER
+              |
+              v
+         CLI VIEW
+              |
+              v
+          VIEWMODEL
+              |
+              v
+            MODEL
+              |
+       +------+------+
+       |             |
+       v             v
+ Attendance       Reporting
+  Services         Services
+       |             |
+       +------+------+
+              |
+              v
+       RESULT / OUTPUT
+
+Object-Oriented Design
+
+Principle	Application
+Encapsulation	Controlled access to object attributes
+Inheritance	Student and Teacher extend User
+Polymorphism	Specialized grade implementations
+Abstraction	Service managers encapsulate business logic
+Composition	Reporting and course management relationships
+
+05. Quality Assurance
+
+Software quality is evaluated through two distinct test suites.
+
+Original LMS Regression Suite
+
+Module	Test Cases
+Authentication	13
+Courses	12
+Grades	16
+Attendance	11
+Notifications	8
+Total	60
+
+SQE Extension
+
+Category	Verification
+Automated SQE Checks	8
+Defect Retests	5
+Assigned Manual Cases	18
+Attendance Boundary	75% threshold
+Read-only Simulation	No unintended record modification
+
+The 18 manual cases represent assigned test coverage and should not be interpreted as executed tests without corresponding evidence.
+
+Quality Validation Areas
+
+* Functional testing.
+* Boundary-value analysis.
+* Input validation.
+* Regression testing.
+* Defect reproduction and retesting.
+* Attendance eligibility verification.
+* Data integrity verification.
+* Grade validation.
+* Reporting verification.
+
+06. Technology Stack
+
+Technology	Engineering Purpose
+Python 3.10+	Application development
+PyTest	Regression testing
+Unittest	SQE extension testing
+JSON	Data persistence
+CSV	Data exports
+Git	Source control
+GitHub	Repository hosting
+VS Code / PyCharm	Development environment
+
+07. Installation
+
+Prerequisites
+
+* Python 3.10 or later.
+* Git.
+* Windows, Linux, or macOS.
+
+Repository Setup
+
 git clone https://github.com/YOUR_USERNAME/student-lms.git
 cd student-lms
 
-# 2. Install dependencies
+Install Dependencies
+
 pip install -r requirements.txt
 
-# 3. Run the application
+Launch Application
+
 python main.py
-```
 
----
+Launch Exam Readiness Desk
 
-## 🧪 Running Tests
+py -3 readiness.py
 
-```bash
-# Run all 60 tests
-pytest tests/ -v
+The readiness demonstration requires no login or third-party packages.
 
-# Run specific file
-pytest tests/test_auth.py -v
+08. Testing Commands
 
-# Run with coverage report
-pytest tests/ --cov=src --cov-report=term-missing
-```
+Original Regression Suite
 
-**Test Results: 60/60 PASSED ✅**
+pytest tests -v
 
----
+SQE Automated Checks
 
-## 🏗️ OOP Concepts Applied
+py -3 -m unittest discover -s qa -v
 
-| Concept | Implementation |
-|---------|---------------|
-| **Classes & Objects** | User, Student, Teacher, Course, Grade, Notification |
-| **Inheritance** | `Student(User)`, `Teacher(User)` |
-| **Polymorphism** | `Grade` → `AssignmentGrade`, `ExamGrade`, `QuizGrade` — same interface, different behavior |
-| **Encapsulation** | Private `_` attributes, public getters/setters |
-| **Composition** | `CourseManager` contains `Course` objects; `ReportGenerator` uses `GradeManager` + `AttendanceManager` |
-| **Abstraction** | `AuthManager`, `GradeManager` hide internal logic |
+Coverage Analysis
 
----
+pytest tests --cov=src --cov-report=term-missing
 
-## 🌿 Git Branching Strategy
+09. Repository Structure
 
-```
-main          ← stable releases
-└── dev       ← integration branch
-    ├── feature/auth
-    ├── feature/courses
-    ├── feature/grades
-    ├── feature/attendance
-    ├── feature/notifications
-    └── feature/ui-cli
-```
+student-lms/
+│
+├── src/
+│   ├── models/
+│   ├── modules/
+│   └── ui/
+│
+├── tests/
+│   ├── test_auth.py
+│   ├── test_course.py
+│   ├── test_grade.py
+│   ├── test_attendance.py
+│   └── test_notification.py
+│
+├── qa/
+│   └── SQE test modules
+│
+├── data/
+├── docs/
+├── demo_exports/
+│
+├── main.py
+├── readiness.py
+├── requirements.txt
+├── conftest.py
+└── README.md
 
-### Sample Commit History (20 commits)
-```
-feat: initial project structure and folder setup
-feat: add User base class with encapsulation
-feat: add Student class inheriting from User
-feat: add Teacher class inheriting from User
-feat: add Course class with enrollment logic
-feat: add Grade, AssignmentGrade, ExamGrade, QuizGrade (polymorphism)
-feat: implement AuthManager with register and login
-feat: implement CourseManager with CRUD operations
-feat: implement GradeManager with GPA calculation
-feat: implement AttendanceManager with eligibility check
-feat: implement NotificationManager with broadcast
-feat: implement ReportGenerator with CSV export
-feat: add full CLI menu for Student and Teacher
-test: add 13 PyTest cases for auth module
-test: add 12 PyTest cases for course module
-test: add 16 PyTest cases for grade module
-test: add 11 PyTest cases for attendance module
-test: add 8 PyTest cases for notification module
-fix: handle duplicate email and invalid login errors
-refactor: optimize GPA calculation and attendance percentage
-docs: update README with full project documentation
-feat: final integration and deployment
-```
+10. Version Control Strategy
 
----
+The development workflow follows feature-based Git branching.
 
-## 🐛 Error Handling
+main
+ └── dev
+      ├── feature/auth
+      ├── feature/courses
+      ├── feature/grades
+      ├── feature/attendance
+      ├── feature/notifications
+      ├── feature/ui-cli
+      └── feature/exam-readiness
 
-All modules use Python exception handling:
-- `ValueError` — invalid input (bad email, marks out of range, short password)
-- `KeyError` — course/user not found
-- `PermissionError` — unauthorized actions (teacher grading wrong course)
-- `try/except` blocks in CLI to keep app running on errors
+Development activities include modular implementation, feature integration, regression verification, defect correction, and documentation.
 
----
+11. Engineering Team
 
-## 📄 License
+Group 3 — Software Quality Engineering
 
-Academic project — Software Construction & Development Lab © 2025  
-Group 3 | SANA ULLAH | HASNA ISHTIAQ | JAWERIA SHAKOOR | SHAHID NAWAZ
+Member	Responsibility
+Sana Ullah	Team Lead and Project Integration
+Asna Ishtiaq	Attendance Workflow and Validation
+Muhammad Bilal	Input Validation and Defect Testing
+Muhammad Abbas	Grade Quality and Boundary Testing
+Shujaat Ali	Reporting and Test Evidence
+
+12. Security Considerations
+
+The academic baseline implements SHA-256 password hashing and exception-based validation.
+
+For production deployment, authentication should use a dedicated password-hashing scheme such as Argon2id or bcrypt with appropriate salts and security controls.
+
+The current implementation is an academic CLI demonstration and is not intended to be treated as a production-ready cloud service.
+
+13. Project Scope
+
+EDULYTICS demonstrates how academic management functionality can be combined with software quality engineering principles.
+
+Its primary contribution is the integration of a non-destructive attendance forecasting workflow with explicit eligibility validation and testable business rules.
+
+The system is designed for academic demonstration, software construction learning, and quality assurance evaluation.
+
+⸻
+
+EDULYTICS
+
+Designed with Engineering Principles. Validated Through Software Quality.
+
+Group 3 | Software Quality Engineering
