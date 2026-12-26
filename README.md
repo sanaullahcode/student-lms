@@ -2,7 +2,7 @@
 
 # 🎓 Student Learning Management System
 
-### Software Quality Engineering Edition
+# Software Quality Engineering Edition
 
 **Know your exam eligibility *before* the next class happens.**
 
